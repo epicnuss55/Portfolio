@@ -7,7 +7,38 @@ body {
     background-color: gray;
 }
 
+.contents {
+    margin-left: 5vw;
+    margin-right: 5vw;
+    background-color: white;
+    animation-name: loadIn;
+    animation-duration: 1s;
+    animation-timing-function:cubic-bezier(0.19, 1, 0.22, 1);
+    animation-delay: 0.5s;
+}
+
 h1 {
     margin: 0;
     color: $primaryCol;
+}
+
+#bg-shader {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: -1;
+    display: block;
+}
+
+@keyframes loadIn {
+    from { 
+        opacity: 0;
+        transform: translateY(-5vh);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0vh);
+    }
 }

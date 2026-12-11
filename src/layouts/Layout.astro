@@ -1,5 +1,6 @@
 ---
 import '../styles/global.scss'
+import BackgroundShader from '../components/BackgroundShader.svelte'
 ---
 <!doctype html>
 <html lang="en">
@@ -12,7 +13,10 @@ import '../styles/global.scss'
 		<title>Astro Basics</title>
 	</head>
 	<body>
+		<BackgroundShader client:load></BackgroundShader>
+		<div class="contents">
 		<h1>guh</h1>
+</div>
 	</body>
 </html>
 
