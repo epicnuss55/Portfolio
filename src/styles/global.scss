@@ -17,8 +17,8 @@ body {
 
 .navBar {
     margin: 0;
-    background: #fff;
-    padding: 5vh 15vw 5vh 15vw;
+    background: #ffffff73;
+    padding: 1vh 15vw 1vh 15vw;
     animation-name: navBarLoadIn;
     animation-duration: 1s;
     animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
@@ -81,6 +81,20 @@ h1:hover {
     pointer-events: none;
     z-index: -1;
     display: block;
+}
+
+#faceshot-shader {
+    border-radius: 1vh;
+    border: 1px black solid;
+    width: 10vh;
+    height: 10vh;
+    transform: matrix(1, 0, 0, 1, 0, 0);
+    transition: transform 1s ease;
+}
+
+#faceshot-shader:hover {
+    transform: matrix(1.5, 0, 0, 1.5, 0, 50);
+    transition: transform 1s ease;
 }
 
 @keyframes navBarLoadIn {
