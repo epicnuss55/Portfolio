@@ -1,5 +1,8 @@
-$primaryCol: #18ff78;
-$bgCol: #252429;
+$primaryCol: #ffffff;
+$bgCol: #252429ee;
+$bgColHover: #1f1e22;
+
+@import url('https://fonts.googleapis.com/css2?family=Freeman&family=SUSE:wght@100..800&display=swap');
 
 html {
     font-size: 1vh;
@@ -23,7 +26,6 @@ body {
 
 .contentsWrapper {
     margin: 5vh 10vw 5vh 10vw;
-    background-color: white;
     animation-name: contentLoadIn;
     animation-duration: 2s;
     animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
@@ -48,11 +50,25 @@ body {
     transition: background 0.5s ease;
 }
 
+h1, h2, h3, h4, h5, h6 {
+    font-family: "Freeman", sans-serif;
+    font-weight: 400;
+    font-style: normal;
 }
 
 h1 {
     margin: 0;
     color: $primaryCol;
+    padding: 1vh 1vw 1vh 1vw;
+    font-size: 4rem;
+    width: fit-content;
+    text-shadow: rgb(255, 255, 255) 0px 0px 1px;
+    transition: text-shadow 1s ease;
+}
+
+h1:hover {
+    text-shadow: #ffffff 0px 0px 5px;
+    transition: text-shadow 0.1s ease;
 }
 
 #bg-shader {
