@@ -46,8 +46,11 @@ const transitionAnim: TransitionDirectionalAnimations = {
 	<body>
 		<BackgroundShader client:load transition:persist />
 		<ClientRouter />
-		<div class="contents" transition:animate={transitionAnim}>
-			<slot />
+		<nav class="navBar" transition:persist>asdf</nav>
+		<div class="contentsWrapper" transition:persist>
+			<div class="contents" transition:name="page-contents" transition:animate={transitionAnim}>
+				<slot />
+			</div>
 		</div>
 	</body>
 </html>
@@ -73,5 +76,9 @@ const transitionAnim: TransitionDirectionalAnimations = {
 			opacity: 0;
 			transform: translateY(5vh);
 		}
+	}
+
+	::view-transition-group(page-contents) {
+	   clip-path: inset(0);
 	}
 </style>
