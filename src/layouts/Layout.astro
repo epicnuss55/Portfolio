@@ -1,59 +1,11 @@
 ---
-import '../styles/global.scss'
-import BackgroundShader from '../components/BackgroundShader.svelte'
-import { ClientRouter } from 'astro:transitions';
+import TopLayerBody from './TopLayerBody.astro';
 ---
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<BackgroundShader client:load transition:persist />
-		<div class="contents">
-			<slot />
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-			<h1>guh</h1>
-		</div>
-	</body>
-	<ClientRouter />
-</html>
-
-<style>
-	html
-</style>
+<TopLayerBody>
+	<slot />
+	<h1>guh</h1>
+	<h1>guh</h1>
+	<h1>guh</h1>
+	<h1>guh</h1>
+	<h1>guh</h1>
+</TopLayerBody>
