@@ -1,6 +1,7 @@
 ---
 import '../styles/global.scss'
 import BackgroundShader from '../components/BackgroundShader.svelte'
+import { ClientRouter } from 'astro:transitions';
 ---
 <!doctype html>
 <html lang="en">
@@ -13,11 +14,44 @@ import BackgroundShader from '../components/BackgroundShader.svelte'
 		<title>Astro Basics</title>
 	</head>
 	<body>
-		<BackgroundShader client:load></BackgroundShader>
+		<BackgroundShader client:load transition:persist />
 		<div class="contents">
-		<h1>guh</h1>
-</div>
+			<slot />
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+			<h1>guh</h1>
+		</div>
 	</body>
+	<ClientRouter />
 </html>
 
 <style>

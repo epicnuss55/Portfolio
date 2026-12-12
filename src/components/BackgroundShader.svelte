@@ -1,37 +1,86 @@
 <script lang="ts">
     import vertexSource from "../assets/backgroundShaderSrc.vert?raw";
     import fragmentSource from "../assets/backgroundShaderSrc.frag?raw";
-    import { states } from "../stores/BackgroundShaderVariables";
     import { onMount } from "svelte";
 
     let canvas: HTMLCanvasElement;
-    
 
-    function createShader(gl: WebGLRenderingContext, type: GLenum, source: string): WebGLShader | null {
-		const shader = gl.createShader(type);
-		if (!shader) return null;
+    let states = (globalThis as any).__SHADER_STATE__ ??= {
+        time: 0,
+        mouseX: 0.5,
+        mouseY: 0.5,
+        clientX: 0,
+        clientY: 0,
+    };
 
-		gl.shaderSource(shader, source);
-		gl.compileShader(shader);
 
-		if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-			console.error('Shader compile error:', gl.getShaderInfoLog(shader));
-			gl.deleteShader(shader);
-			return null;
-		}
+    function updateMouse() {
+        if (isPhone()) {
+            states.clientX = window.innerWidth / 2;
+            states.clientY = window.innerHeight / 2;
+        }
 
-		return shader;
-	}
+        states.mouseX = (states.clientX + window.scrollX) / window.innerWidth;
+        states.mouseY =
+            1.0 - (-window.scrollY + states.clientY) / window.innerHeight;
+    }
+
+    function isPhone(): boolean {
+        const isTouchPrimary = window.matchMedia("(pointer: coarse) and (hover: none)",).matches;
+        const isSmallScreen = window.matchMedia("(max-width: 767px)").matches;
+
+        return isTouchPrimary && isSmallScreen;
+    }
+
+    if (typeof window !== "undefined") {
+
+        window.addEventListener(
+            "pointermove",
+            (e) => {
+                states.clientX = e.clientX;
+                states.clientY = e.clientY;
+                updateMouse();
+            },
+            { passive: true },
+        );
+        window.addEventListener(
+            "scroll",
+            () => {
+                updateMouse();
+            },
+            { passive: true },
+        );
+    }
+
+    function createShader(
+        gl: WebGLRenderingContext,
+        type: GLenum,
+        source: string,
+    ): WebGLShader | null {
+        const shader = gl.createShader(type);
+        if (!shader) return null;
+
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+            console.error("Shader compile error:", gl.getShaderInfoLog(shader));
+            gl.deleteShader(shader);
+            return null;
+        }
+
+        return shader;
+    }
 
     onMount(() => {
         if (!canvas) return;
 
         let gl = canvas.getContext("webgl");
         if (!gl) {
-            console.error("GL context not supported!")
+            console.error("GL context not supported!");
             return;
         }
-        
+
         const vShader = createShader(gl, gl.VERTEX_SHADER, vertexSource);
         const fShader = createShader(gl, gl.FRAGMENT_SHADER, fragmentSource);
 
@@ -44,9 +93,8 @@
         gl.attachShader(program, fShader);
         gl.linkProgram(program);
 
-
         if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-            console.error('Program link error:', gl.getProgramInfoLog(program));
+            console.error("Program link error:", gl.getProgramInfoLog(program));
             gl.deleteProgram(program);
             return null;
         }
@@ -56,37 +104,38 @@
         const buffer = gl.createBuffer();
         if (!buffer) return;
         gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-        gl.bufferData(gl.ARRAY_BUFFER,
+        gl.bufferData(
+            gl.ARRAY_BUFFER,
             new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
-            gl.STATIC_DRAW
-		);
+            gl.STATIC_DRAW,
+        );
 
-		const posLoc = gl.getAttribLocation(program, 'a_position');
-		gl.enableVertexAttribArray(posLoc);
-		gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+        const posLoc = gl.getAttribLocation(program, "a_position");
+        gl.enableVertexAttribArray(posLoc);
+        gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
 
-
-		const timeLoc = gl.getUniformLocation(program, 'u_time');
-		const resLoc = gl.getUniformLocation(program, 'u_resolution');
-        const mousePosLoc = gl.getUniformLocation(program, 'u_mouse');
+        const timeLoc = gl.getUniformLocation(program, "u_time");
+        const resLoc = gl.getUniformLocation(program, "u_resolution");
+        const mousePosLoc = gl.getUniformLocation(program, "u_mouse");
 
         let time = performance.now();
 
-		let frameId: number;
-		const render = (now: number) => {
-			if (!canvas) return;
-			gl.viewport(0, 0, canvas.width, canvas.height);
-            states.time += (now - time) * 0.001;
-			gl.uniform1f(timeLoc, states.time);
-			gl.uniform2f(resLoc, canvas.width, canvas.height);
+        let frameId: number;
+        const render = (now: number) => {
+            if (!canvas) return;
+            gl.viewport(0, 0, canvas.width, canvas.height);
+            const dt = (now - time) * 0.001;
+            time = now;
+            states.time += dt;
+            gl.uniform1f(timeLoc, states.time);
+            gl.uniform2f(resLoc, canvas.width, canvas.height);
             gl.uniform2f(mousePosLoc, states.mouseX, states.mouseY);
-			gl.drawArrays(gl.TRIANGLES, 0, 6);
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
 
-			frameId = requestAnimationFrame(render);
-            
-		};
-		frameId = requestAnimationFrame(render);
-    })
+            frameId = requestAnimationFrame(render);
+        };
+        frameId = requestAnimationFrame(render);
+    });
 </script>
 
 <canvas bind:this={canvas} id="bg-shader"></canvas>
