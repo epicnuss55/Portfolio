@@ -1,8 +1,38 @@
 ---
-import '../styles/global.scss'
-import BackgroundShader from '../components/BackgroundShader.svelte'
-import { ClientRouter } from 'astro:transitions';
+import "../styles/global.scss";
+import BackgroundShader from "../components/BackgroundShader.svelte";
+import { ClientRouter } from "astro:transitions";
+import type { TransitionDirectionalAnimations } from "astro";
+
+const transitionAnim: TransitionDirectionalAnimations = {
+	forwards: {
+		new: {
+			name: "loadIn",
+			duration: "0.25s",
+			easing: "cubic-bezier(0.33, 1, 0.68, 1)",
+			delay: "0.25s"
+		},
+		old: {
+			name: "loadOut",
+			duration: "0.25s",
+			easing: "cubic-bezier(0.32, 0, 0.67, 0)",
+		},
+	},
+	backwards: {
+		new: {
+			name: "loadIn",
+			duration: "0.5s",
+			easing: "cubic-bezier(0.33, 1, 0.68, 1)",
+		},
+		old: {
+			name: "loadOut",
+			duration: "0.5s",
+			easing: "cubic-bezier(0.32, 0, 0.67, 0)",
+		},
+	},
+};
 ---
+
 <!doctype html>
 <html lang="en">
 	<head>
@@ -11,16 +41,37 @@ import { ClientRouter } from 'astro:transitions';
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>TopLayerComponent</title>
 	</head>
 	<body>
 		<BackgroundShader client:load transition:persist />
 		<ClientRouter />
-		<div class="contents">
+		<div class="contents" transition:animate={transitionAnim}>
 			<slot />
 		</div>
 	</body>
 </html>
 
-<style>
+<style is:global>
+	@keyframes loadIn {
+		from {
+			opacity: 0;
+			transform: translateY(-5vh);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0vh);
+		}
+	}
+
+	@keyframes loadOut {
+		from {
+			opacity: 1;
+			transform: translateY(0vh);
+		}
+		to {
+			opacity: 0;
+			transform: translateY(5vh);
+		}
+	}
 </style>

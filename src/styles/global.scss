@@ -11,7 +11,7 @@ body {
     margin-left: 15vw;
     margin-right: 15vw;
     background-color: white;
-    animation-name: loadIn;
+    //animation-name: loadIn;
     animation-duration: 1s;
     animation-timing-function:cubic-bezier(0.19, 1, 0.22, 1);
     animation-delay: 0.5s;
@@ -40,5 +40,16 @@ h1 {
     to { 
         opacity: 1;
         transform: translateY(0vh);
+    }
+}
+
+@keyframes loadOut {
+    from { 
+        opacity: 1;
+        transform: translateY(0vh);
+    }
+    to { 
+        opacity: 0;
+        transform: translateY(5vh);
     }
 }
