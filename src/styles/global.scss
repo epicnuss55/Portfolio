@@ -28,7 +28,26 @@ body {
     animation-duration: 2s;
     animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
     background: $bgCol;
+    border-radius: 5px;
+    border: 2px solid #16151aee;
+    box-shadow: black 5px 5px 2px;
+}
+
+.contentsWrapper:hover {
+    border: 2px solid #ffffffee;
+}
+
+.contents {
     padding: 5vh 5vw 5vh 5vw;
+    background: none;
+    transition: background 0.5s ease;
+}
+
+.contents:hover {
+    background: $bgColHover;
+    transition: background 0.5s ease;
+}
+
 }
 
 h1 {
