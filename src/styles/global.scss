@@ -7,14 +7,23 @@ body {
     background-color: gray;
 }
 
-.contents {
-    margin-left: 15vw;
-    margin-right: 15vw;
-    background-color: white;
-    //animation-name: loadIn;
+.navBar {
+    margin: 0;
+    background: #fff;
+    padding: 5vh 15vw 5vh 15vw;
+    animation-name: navBarLoadIn;
     animation-duration: 1s;
-    animation-timing-function:cubic-bezier(0.19, 1, 0.22, 1);
-    animation-delay: 0.5s;
+    animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.contentsWrapper {
+    margin: 5vh 10vw 5vh 10vw;
+    background-color: white;
+    animation-name: contentLoadIn;
+    animation-duration: 2s;
+    animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+    background: $bgCol;
+    padding: 5vh 5vw 5vh 5vw;
 }
 
 h1 {
