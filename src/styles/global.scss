@@ -32,24 +32,24 @@ h1 {
     display: block;
 }
 
-@keyframes loadIn {
+@keyframes navBarLoadIn {
     from { 
-        opacity: 0;
         transform: translateY(-5vh);
+        opacity: 0;
     }
     to { 
-        opacity: 1;
         transform: translateY(0vh);
+        opacity: 1;
     }
 }
 
-@keyframes loadOut {
+@keyframes contentLoadIn {
     from { 
-        opacity: 1;
-        transform: translateY(0vh);
+        transform: translateY(5vh);
+        opacity: 0;
     }
     to { 
-        opacity: 0;
-        transform: translateY(5vh);
+        transform: translateY(0vh);
+        opacity: 1;
     }
 }
