@@ -4,9 +4,24 @@ export const states = {
     mouseY: 0.5
 }
 
+let clientX = 0;
+let clientY = 0;
+
+function updateMouse() {
+    states.mouseX = (clientX + window.scrollX) / window.innerWidth;
+    states.mouseY = 1.0 - ((clientY - window.scrollY) / window.innerHeight);
+
+}
+
 if (typeof window !== 'undefined') {
     window.addEventListener('pointermove', (e) => {
-        states.mouseX = e.clientX / window.innerWidth;
-        states.mouseY = 1.0 - e.clientY / window.innerHeight;
-    }, { passive: true })
+        clientX = e.clientX;
+        clientY = e.clientY;
+
+        updateMouse();
+    }, { passive: true });
+
+    window.addEventListener('scroll', (e) => {
+        updateMouse();
+    }, {passive: true });
 }
