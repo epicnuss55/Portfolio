@@ -5,7 +5,7 @@
 
     let canvas: HTMLCanvasElement;
 
-    let states = (globalThis as any).__SHADER_STATE__ ??= {
+    let states = {
         time: 0,
         mouseX: 0.5,
         mouseY: 0.5,
