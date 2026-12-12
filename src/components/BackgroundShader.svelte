@@ -74,6 +74,7 @@
 
     onMount(() => {
         if (!canvas) return;
+        
 
         let gl = canvas.getContext("webgl");
         if (!gl) {
@@ -122,6 +123,9 @@
 
         let frameId: number;
         const render = (now: number) => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
             if (!canvas) return;
             gl.viewport(0, 0, canvas.width, canvas.height);
             const dt = (now - time) * 0.001;
