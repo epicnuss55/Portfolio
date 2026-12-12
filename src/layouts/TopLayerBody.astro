@@ -20,14 +20,18 @@ const transitionAnim: TransitionDirectionalAnimations = {
 	},
 	backwards: {
 		new: {
-			name: "loadIn",
-			duration: "0.5s",
-			easing: "cubic-bezier(0.33, 1, 0.68, 1)",
+			name: "loadOut",
+			duration: "0.25s",
+			easing: "cubic-bezier(0.32, 0, 0.67, 0)",
+			delay: "0.25s",
+			direction: "reverse"
 		},
 		old: {
-			name: "loadOut",
-			duration: "0.5s",
-			easing: "cubic-bezier(0.32, 0, 0.67, 0)",
+			name: "loadIn",
+			duration: "0.25s",
+			easing: "cubic-bezier(0.33, 1, 0.68, 1)",
+
+			direction: "reverse"
 		},
 	},
 };
