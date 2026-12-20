@@ -123,8 +123,8 @@
 
         let frameId: number;
         const render = (now: number) => {
-            canvas.width = window.innerWidth / 3.;
-            canvas.height = window.innerHeight / 3.;
+            canvas.width = window.innerWidth * 0.75;
+            canvas.height = window.innerHeight * 0.75;
 
             if (!canvas) return;
             gl.viewport(0, 0, canvas.width, canvas.height);
