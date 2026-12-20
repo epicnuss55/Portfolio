@@ -123,8 +123,8 @@
 
         let frameId: number;
         const render = (now: number) => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+            canvas.width = window.innerWidth / 3.;
+            canvas.height = window.innerHeight / 3.;
 
             if (!canvas) return;
             gl.viewport(0, 0, canvas.width, canvas.height);
@@ -142,4 +142,4 @@
     });
 </script>
 
-<canvas bind:this={canvas} id="bg-shader"></canvas>
+<canvas bind:this={canvas} id="bg-shader"><slot/></canvas>
