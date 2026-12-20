@@ -18,19 +18,6 @@ SDFInfo min(SDFInfo x, SDFInfo y) {
     return y;
 }
 
-float round(float x) {
-    return sign(x) * floor(abs(x) + 0.5);
-}
-
-vec2 round(vec2 x) {
-    return sign(x) * floor(abs(x) + 0.5);
-}
-
-vec3 round(vec3 x) {
-    return sign(x) * floor(abs(x) + 0.5);
-}
-
-
 vec2 rand(vec2 co){
     return vec2(
         fract(sin(dot(co.xy ,vec2(12.9898,78.233))) * 43758.5453),
@@ -102,7 +89,6 @@ SDFInfo sdfPlane(vec3 pos, float h) {
 
 SDFInfo mapScene(vec3 pos) {
     return min(sdfPlane(pos, 0.), sdfCircle(pos, vec3(0., 10, -20), 5.));
-    // return sdfCircle(pos, vec3(0., -0., -0.), 1.);
 }
 
 vec3 calcNormal(vec3 pos) {
@@ -172,9 +158,6 @@ void main() {
         colour = info.colour * (ambient + lightCol * diff) + lightCol * specular * 0.001;
 
     }
-
-
-
 
     gl_FragColor = vec4(colour,  1.0);
 }
