@@ -1,5 +1,5 @@
 <script lang="ts">
-    import vertexSource from "../assets/shaders/FaceshotShader/shader.vert?raw";
+    import vertexSource from "../assets/shaders/commonVert.vert?raw";
     import fragmentSource from "../assets/shaders/FaceshotShader/shader.frag?raw";
     import faceShot from "../assets/img/FaceshotNoBG.png";
     import { onMount } from "svelte";
