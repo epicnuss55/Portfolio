@@ -3,6 +3,7 @@ precision lowp float;
 uniform float u_time;
 uniform vec2 u_resolution;
 uniform vec2 u_mouse;
+uniform float u_scroll;
 
 #define MAX_STEP 50
 #define SURFACE_DIST 0.01
@@ -84,6 +85,19 @@ SDFInfo sdfPlane(vec3 pos, float h) {
 
     vec3 returningColour = colourOne * rand(subdivs).y;
 
+    if (newPos.y - h <= 0.) {
+        vec2 newUV = newPos.xy;
+        //newUV.y += sin(floor(newUV.x * 40.) / 40. + u_time) * 0.1;
+        float noise = fbm(newUV + u_time);
+        float noise2 = fbm(newUV - u_time);
+    
+        vec3 colourOne = vec3(noise, noise2, 1.0);
+
+        vec2 subdivs = floor(newUV);
+
+        returningColour = colourOne * rand(subdivs).y;
+    }
+
     return SDFInfo((newPos.y - h), returningColour);
 }
 
@@ -126,8 +140,8 @@ void main() {
     vec2 center = ((gl_FragCoord.xy * 2.0 - u_resolution) / min(u_resolution.y, u_resolution.x));
     vec2 mouseCenter = center.xy + ((u_mouse - 0.5) * 2.0);
 
-    vec3 rayOrigin = vec3(center + vec2(0., 0.95), 0);
-    vec3 rayDirection = normalize(vec3(mouseCenter + vec2(0, radians(00.)), -1.));
+    vec3 rayOrigin = vec3(center + vec2(0., u_scroll), 0);
+    vec3 rayDirection = normalize(vec3(mouseCenter, -1.));
 
     float dist = rayMarch(rayOrigin, rayDirection);
     vec3 bgCol = vec3(fbm(mouseCenter - vec2(0, u_time * 0.5)), fbm(mouseCenter), 1.) * 0.8;
