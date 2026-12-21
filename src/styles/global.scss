@@ -58,6 +58,29 @@ h1, h2, h3, h4, h5, h6 {
     font-style: normal;
 }
 
+.titleWrapper {
+    align-content: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 40vh;
+    overflow: hidden;
+    margin-left: 20vw;
+    margin-right: 20vw;
+
+}
+
+.titletext {
+    text-align: center;
+    filter: blur(0px);
+    align-self: center;
+    color: rgb(255, 255, 255);
+    animation-name: namedropTextLoadIn;
+    animation-duration: 5s;
+    animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+    animation-delay: 1s;
+}
+
 h1 {
     margin: 0;
     color: $primaryCol;
@@ -105,6 +128,19 @@ h1:hover {
 #faceshot-shader:hover {
     transform: matrix(1.5, 0, 0, 1.5, 0, 50);
     transition: transform 1s ease;
+}
+
+@keyframes namedropTextLoadIn {
+    0% {
+        transform: translateY(-10vh);
+        height: 0;
+    }
+
+    100% {
+        transform: translate(0vh);
+        height: 100%;
+    }
+    
 }
 
 @keyframes navBarLoadIn {
