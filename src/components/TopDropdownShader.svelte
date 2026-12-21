@@ -142,4 +142,4 @@
     });
 </script>
 
-<canvas bind:this={canvas} id="bg-shader"><slot/></canvas>
+<canvas bind:this={canvas} id="top-dropdown-shader"><slot/></canvas>
