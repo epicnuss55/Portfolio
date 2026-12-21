@@ -134,14 +134,10 @@ void main() {
     vec3 colour = bgCol;
 
     vec2 starUV = mouseCenter;
-    starUV.y += sin(starUV.x + u_time) * 0.1;
-    starUV.x +=  u_time * 0.01;
+    starUV.y += sin(starUV.x + u_time) * 0.1 - 0.5;
 
-    starUV = floor(starUV * 250.);
-
-    if (mod(starUV.x, 10.) == 0. && mod(starUV.y, 10.) == 0.) {
-        colour = vec3(1.);
-    }
+    starUV = floor(starUV * 40.) / 40.;
+    colour = mix(colour, vec3(1.), 1.- length(starUV));
 
     if (dist < MAX_DIST) {
         vec3 pos = rayOrigin + rayDirection * dist;
