@@ -59,7 +59,7 @@ vec3 colour(vec2 uv) {
     
     vec3 colourOne = vec3(noise, noise2, 1.0);
 
-    vec2 subdivs = floor(newUV * 2.);
+    vec2 subdivs = floor(newUV);
 
     vec3 returningColour = colourOne * rand(subdivs).y;
 

@@ -126,7 +126,7 @@ void main() {
     vec2 center = ((gl_FragCoord.xy * 2.0 - u_resolution) / min(u_resolution.y, u_resolution.x));
     vec2 mouseCenter = center.xy + ((u_mouse - 0.5) * 2.0);
 
-    vec3 rayOrigin = vec3(center + vec2(0., 1.), 0);
+    vec3 rayOrigin = vec3(center + vec2(0., 0.95), 0);
     vec3 rayDirection = normalize(vec3(mouseCenter + vec2(0, radians(00.)), -1.));
 
     float dist = rayMarch(rayOrigin, rayDirection);
@@ -134,10 +134,10 @@ void main() {
     vec3 colour = bgCol;
 
     vec2 starUV = mouseCenter;
-    starUV.y += sin(starUV.x + u_time) * 0.1 - 0.5;
+    starUV.y += sin(starUV.x + u_time * 2.) * 0.1 - 0.35;
 
     starUV = floor(starUV * 40.) / 40.;
-    colour = mix(colour, vec3(1.), 1.- length(starUV));
+    colour = mix(colour, vec3(1.), max(1.- length(starUV), -0.5));
 
     if (dist < MAX_DIST) {
         vec3 pos = rayOrigin + rayDirection * dist;
