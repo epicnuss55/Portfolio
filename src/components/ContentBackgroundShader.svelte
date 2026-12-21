@@ -20,8 +20,8 @@
             states.clientY = window.innerHeight / 2;
         }
 
-        states.mouseX = (states.clientX + window.scrollX) / window.innerWidth;
-        states.mouseY = (-window.scrollY) / window.innerHeight;
+        states.mouseX = (states.clientX) / window.innerWidth;
+        states.mouseY = (states.clientY) / window.innerHeight;
     }
 
     function isPhone(): boolean {
@@ -117,6 +117,7 @@
         const timeLoc = gl.getUniformLocation(program, "u_time");
         const resLoc = gl.getUniformLocation(program, "u_resolution");
         const mousePosLoc = gl.getUniformLocation(program, "u_mouse");
+        const scrollYLoc = gl.getUniformLocation(program, "u_scroll");
 
         let time = performance.now();
 
@@ -131,6 +132,7 @@
             time = now;
             states.time += dt;
             gl.uniform1f(timeLoc, states.time);
+            gl.uniform1f(scrollYLoc, window.scrollY)
             gl.uniform2f(resLoc, canvas.width, canvas.height);
             gl.uniform2f(mousePosLoc, states.mouseX, states.mouseY);
             gl.drawArrays(gl.TRIANGLES, 0, 6);
