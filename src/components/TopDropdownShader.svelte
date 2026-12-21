@@ -1,6 +1,6 @@
 <script lang="ts">
-    import vertexSource from "../assets/shaders/backgroundShader/shader.vert?raw";
-    import fragmentSource from "../assets/shaders/backgroundShader/shader.frag?raw";
+    import vertexSource from "../assets/shaders/commonVert.vert?raw";
+    import fragmentSource from "../assets/shaders/TopDropdownShader/shader.frag?raw";
     import { onMount } from "svelte";
 
     let canvas: HTMLCanvasElement;
