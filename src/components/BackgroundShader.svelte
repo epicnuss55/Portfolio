@@ -11,6 +11,7 @@
         mouseY: 0.5,
         clientX: 0,
         clientY: 0,
+        YScrollValue: 0
     };
 
 
@@ -19,10 +20,16 @@
             states.clientX = window.innerWidth / 2;
             states.clientY = window.innerHeight / 2;
         }
-
+        
+        states.YScrollValue = 1.- (window.scrollY / window.innerHeight)
         states.mouseX = (states.clientX) / window.innerWidth;
         states.mouseY =
             1.0 - (states.clientY) / window.innerHeight;
+    }
+
+    function updateWidthHeight() {
+        canvas.width = window.innerWidth * 0.75;
+        canvas.height = window.innerHeight * 0.75;
     }
 
     function isPhone(): boolean {
@@ -50,6 +57,14 @@
             },
             { passive: true },
         );
+
+        window.addEventListener(
+            "resize",
+            () => {
+                updateWidthHeight();
+            }, 
+            { passive: true }
+        )
     }
 
     function createShader(
@@ -75,6 +90,7 @@
     onMount(() => {
         if (!canvas) return;
         
+        updateWidthHeight();
 
         let gl = canvas.getContext("webgl");
         if (!gl) {
@@ -124,10 +140,9 @@
 
         let frameId: number;
         const render = (now: number) => {
-            canvas.width = window.innerWidth * 0.75;
-            canvas.height = window.innerHeight * 0.75;
-
             if (!canvas) return;
+
+
             gl.viewport(0, 0, canvas.width, canvas.height);
             const dt = (now - time) * 0.001;
             time = now;
@@ -135,7 +150,7 @@
             gl.uniform1f(timeLoc, states.time);
             gl.uniform2f(resLoc, canvas.width, canvas.height);
             gl.uniform2f(mousePosLoc, states.mouseX, states.mouseY);
-            gl.uniform1f(scrollYLoc, 1.- (window.scrollY / window.innerHeight));
+            gl.uniform1f(scrollYLoc, states.YScrollValue);
             gl.drawArrays(gl.TRIANGLES, 0, 6);
 
             frameId = requestAnimationFrame(render);
