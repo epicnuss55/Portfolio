@@ -144,4 +144,4 @@
     });
 </script>
 
-<canvas bind:this={canvas} id="top-dropdown-shader"><slot/></canvas>
+<canvas bind:this={canvas} id="bgShader"><slot/></canvas>
