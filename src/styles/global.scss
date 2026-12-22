@@ -45,21 +45,8 @@ body {
 }
 
 .contentsWrapper {
-    margin: 5vh 10vw 5vh 10vw;
-    animation-name: contentLoadIn;
-    min-height: 100vh;
-    animation-duration: 2s;
-    animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
-    background: $bgCol;
-    border-radius: 5px;
-    border: 2px solid #16151aee;
-    transition: border 0.5s ease;
-    box-shadow: black 5px 5px 2px;
-}
-
-.contentsWrapper:hover {
-    border: 2px solid #ffffffee;
-    transition: border 0.1s ease;
+    padding: 0vh 10vw 0vh 10vw;
+    min-height: 50vh;
 }
 
 .contents {
@@ -85,8 +72,8 @@ h1, h2, h3, h4, h5, h6 {
     z-index: 1;
     justify-content: center;
     align-items: center;
-    margin-top: 35vh;
-    margin-bottom: 50vh;
+    margin-top: 30vh;
+    margin-bottom: 20vh;
     overflow: visible;
     margin-left: 20vw;
     margin-right: 20vw;
@@ -99,9 +86,8 @@ h1, h2, h3, h4, h5, h6 {
     align-self: center;
     color: rgb(255, 255, 255);
     animation-name: namedropTextLoadIn;
-    animation-duration: 5s;
+    animation-duration: 2s;
     animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
-    animation-delay: 1s;
 }
 
 h1 {
@@ -120,12 +106,14 @@ h1:hover {
 }
 
 #bgShader {
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
+    background: transparent;
+    background-color: transparent;
     position: fixed;
     inset: 0;
-    z-index: -1;
+    z-index: 0;
     display: block;
 }
 
