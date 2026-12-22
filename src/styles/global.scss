@@ -3,6 +3,7 @@ $bgCol: #252429ee;
 $bgColHover: #1f1e22;
 
 @import url('https://fonts.googleapis.com/css2?family=Freeman&family=SUSE:wght@100..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Knewave&display=swap');
 
 html {
     font-size: 1vh;
@@ -87,7 +88,6 @@ a.active .navBarChild {
 
 .contentsWrapper {
     margin: 10vh 10vw 10vh 10vw;
-    min-height: 50vh;
 }
 
 .contents {
@@ -101,8 +101,64 @@ a.active .navBarChild {
     transition: background 0.5s ease;
 }
 
-h1, h2, h3, h4, h5, h6 {
+.infowrapper {
+    padding: 1vw;
+    background-color: #00000088;
+    border-radius: 10vh 0vh 10vh 0vh;
+    margin-top: 5vh;
+    margin-bottom: 5vh;
+    border: 2px solid;
+    animation: infowrapperBG 5s infinite;
     font-family: "Freeman", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    color: #fff;
+    font-size: max(1.1vw, 1.1vh);
+    display: grid;
+    grid-template-columns: 4fr 1fr;
+    gap: max(1vw, 1vh);
+    grid-template-areas: 
+        "text face";
+}
+
+.infowrapper:nth-child(even) {
+    animation: infowrapperBGRev 5s infinite;
+    grid-template-columns: 1fr 4fr;
+    grid-template-areas: 
+        "face text";
+}
+
+@keyframes infowrapperBGRev {
+    0% {
+        border-color: #00ffff;
+        border-radius: 2vh 0vh 2vh 0vh;
+    }
+    50% {
+        border-color: #ff00ff;
+        border-radius: 0vh 2vh 0vh 2vh;
+    }
+    100% {
+        border-color: #00ffff;
+        border-radius: 2vh 0vh 2vh 0vh;
+    }
+}
+@keyframes infowrapperBG {
+    0% {
+        border-color: #ff00ff;
+        border-radius: 0vh 2vh 0vh 2vh;
+    }
+    50% {
+        border-color: #00ffff;
+        border-radius: 2vh 0vh 2vh 0vh;
+    }
+    100% {
+        border-color: #ff00ff;
+        border-radius: 0vh 2vh 0vh 2vh;
+    }
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: "Knewave", system-ui;
     font-weight: 400;
     font-style: normal;
 }
@@ -118,7 +174,6 @@ h1, h2, h3, h4, h5, h6 {
     overflow: visible;
     margin-left: 20vw;
     margin-right: 20vw;
-
 }
 
 .titletext {
@@ -134,15 +189,17 @@ h1, h2, h3, h4, h5, h6 {
 h1 {
     margin: 0;
     color: $primaryCol;
-    padding: 1vh 1vw 1vh 1vw;
-    font-size: 4rem;
+    font-size: max(3vw, 3vh);
     width: fit-content;
-    text-shadow: rgb(255, 255, 255) 0px 0px 1px;
+    text-shadow:rgb(255, 255, 255) 0px 0px 1px;
     transition: text-shadow 1s ease;
 }
 
 h1:hover {
-    text-shadow: #ffffff 0px 0px 5px;
+    text-shadow:
+        #ffffff 0px 0px 5px,
+        #00ffff 1px 1px 0px,
+        #ff00ff -1px -1px 0px;
     transition: text-shadow 0.1s ease;
 }
 
@@ -171,16 +228,11 @@ h1:hover {
 #faceshot-shader {
     border-radius: 1vh;
     border: 1px black solid;
-    width: 10vh;
-    height: 10vh;
-    transform: matrix(1, 0, 0, 1, 0, 0);
-    transition: transform 1s ease;
+    width: max(15vw, 15vh);
+    height:max(15vw, 15vh);
+    animation: infowrapperBG 2.5s infinite forwards;
 }
 
-#faceshot-shader:hover {
-    transform: matrix(1.5, 0, 0, 1.5, 0, 50);
-    transition: transform 1s ease;
-}
 
 @keyframes namedropTextLoadIn {
     0% {
