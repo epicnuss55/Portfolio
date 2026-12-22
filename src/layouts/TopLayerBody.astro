@@ -1,10 +1,8 @@
 ---
 import "../styles/global.scss";
-import FaceshotShader from "../components/FaceshotShader.svelte";
 import { ClientRouter } from "astro:transitions";
 import type { TransitionDirectionalAnimations } from "astro";
 import BackgroundShader from "../components/BackgroundShader.svelte";
-import TitleText from "../components/TitleText.astro";
 
 const transitionAnim: TransitionDirectionalAnimations = {
 	forwards: {
@@ -47,18 +45,13 @@ const transitionAnim: TransitionDirectionalAnimations = {
 		<link rel="icon" type="image/jpeg" href="favicon.jpg" />
 		<meta name="generator" content={Astro.generator} />
 		<title>TopLayerComponent</title>
+		<ClientRouter/>
 	</head>
 	<body>
-		
-		<nav class="navBar"></nav>
-		<BackgroundShader client:load transition:persist />
-		<div class="titleWrapper" transition:persist ><TitleText/></div>
-		<!-- <ContentBackgroundShader client:load transition:persist /> -->
-		<ClientRouter />
-		<div class="contentsWrapper" transition:persist>
-			<div class="contents" transition:name="page-contents" transition:animate={transitionAnim}>
-				<slot />
-			</div>
+		<nav class="navBar" transition:persist="site-nav"></nav>
+		<BackgroundShader client:load transition:persist="bg-shader"/>
+		<div class="contentsWrapper" transition:animate={transitionAnim}>
+			<slot />
 		</div>
 	</body>
 </html>
@@ -67,26 +60,19 @@ const transitionAnim: TransitionDirectionalAnimations = {
 	@keyframes loadIn {
 		from {
 			opacity: 0;
-			transform: translateY(-5vh);
 		}
 		to {
 			opacity: 1;
-			transform: translateY(0vh);
 		}
 	}
 
 	@keyframes loadOut {
 		from {
 			opacity: 1;
-			transform: translateY(0vh);
 		}
 		to {
 			opacity: 0;
-			transform: translateY(5vh);
 		}
 	}
 
-	::view-transition-group(page-contents) {
-	   clip-path: inset(0);
-	}
 </style>
