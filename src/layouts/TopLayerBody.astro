@@ -51,11 +51,11 @@ const transitionAnim: TransitionDirectionalAnimations = {
 	<body>
 		<nav class="navBar" transition:persist="site-nav">
 			<a href="/"><div class="navBarChild"><span class="material-symbols-rounded">home</span></div></a>
-			<a href="/home"><div class="navBarChild"><span class="material-symbols-rounded">person</span></div></a>
-			<a href="/home"><div class="navBarChild"><span class="material-symbols-rounded">code_xml</span></div></a>
-			<a href="/home"><div class="navBarChild"><span class="material-symbols-rounded">work_history</span></div></a>
-			<a href="/home"><div class="navBarChild"><span class="material-symbols-rounded">pets</span></div></a>
-			<a href="/home"><div class="navBarChild"><span class="material-symbols-rounded">contact_support</span></div></a>
+			<a href="/me"><div class="navBarChild"><span class="material-symbols-rounded">person</span></div></a>
+			<a href="/present"><div class="navBarChild"><span class="material-symbols-rounded">code_xml</span></div></a>
+			<a href="/past"><div class="navBarChild"><span class="material-symbols-rounded">work_history</span></div></a>
+			<a href="/cat"><div class="navBarChild"><span class="material-symbols-rounded">pets</span></div></a>
+			<a href="/contact"><div class="navBarChild"><span class="material-symbols-rounded">person_add</span></div></a>
 			<script lang="ts">
 				document.addEventListener("astro:page-load", (e) => {
 					let loc = document.location.pathname

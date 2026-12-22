@@ -21,7 +21,7 @@ a {
 
 a.active .navBarChild {
     background-color: #ffffff;
-    animation: activeAnim 1s infinite forwards;
+    animation: activeAnim 10s infinite forwards;
 }
 
 @keyframes activeAnim {
@@ -86,7 +86,7 @@ a.active .navBarChild {
 }
 
 .contentsWrapper {
-    padding: 0vh 10vw 0vh 10vw;
+    margin: 10vh 10vw 10vh 10vw;
     min-height: 50vh;
 }
 
