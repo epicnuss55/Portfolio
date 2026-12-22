@@ -27,6 +27,7 @@ body {
 .contentsWrapper {
     margin: 5vh 10vw 5vh 10vw;
     animation-name: contentLoadIn;
+    min-height: 100vh;
     animation-duration: 2s;
     animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
     background: $bgCol;
