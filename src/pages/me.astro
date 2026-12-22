@@ -2,11 +2,39 @@
 import TitleText from '../components/TitleText.astro';
 import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import FaceShotShader from '../components/FaceshotShader.svelte';
+import { Image } from 'astro:assets';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import sookieOne from "../assets/img/sookie/one.jpg";
 ---
 
 <Layout>
-    <a href="/">yuh</a>
+    <div class="infowrapper">
+        <div style="grid-area: text;">
+            <h1>Shayan Khan</h1>
+            <p>Hello! My name is <b><i>Shayan Khan</i></b> 👋<br/><small><i>he/him/they/them</i></small></p>
+            <p>Hobbiest programmer with a slight obsession with<b><i>✨ UGLY SHADERS ✨</i></b></p>
+            <p>Also a Minecraft and Terraria Modder!</p>
+        </div>
+        <FaceShotShader style="grid-area: face;" client:load />
+    </div>
+
+    <div class="infowrapper">
+        <div style="grid-area: text;">
+            <h1>some of my obsessions</h1>
+            <ul>
+                <li>CATS - I love cats a lot! This is my cat! Her name is Sookie. She was born on the 26th of June, 2024!</li>
+            </ul>
+        </div>
+        <img id="sookiePic" style="grid-area: face;" src={sookieOne.src} alt='sookie' />       
+    </div>
 </Layout>
+
+
+<style>
+    #sookiePic {
+        width: max(15vw, 15vh);
+        border: 1px solid #ff00ff;
+        animation: infowrapperBGRev 2.5s infinite forwards;
+    }
+</style>
