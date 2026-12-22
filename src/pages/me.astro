@@ -1,33 +1,62 @@
 ---
-import TitleText from '../components/TitleText.astro';
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 import FaceShotShader from '../components/FaceshotShader.svelte';
-import { Image } from 'astro:assets';
 
 import sookieOne from "../assets/img/sookie/one.jpg";
+import LongPortrait from "../assets/img/LongPortrait.jpg"
 ---
 
 <Layout>
-    <div class="infowrapper">
-        <div style="grid-area: text;">
+    <div class="infowrapper" style="grid-template-rows: repeat(1, 1fr);">
+        <div style="grid-area: 1 / 1 / 2 / 4;">
             <h1>Shayan Khan</h1>
-            <p>Hello! My name is <b><i>Shayan Khan</i></b> 👋<br/><small><i>he/him/they/them</i></small></p>
-            <p>Hobbiest programmer with a slight obsession with<b><i>✨ UGLY SHADERS ✨</i></b></p>
-            <p>Also a Minecraft and Terraria Modder!</p>
+            <p>Hello! My name is <b><i>Shayan Khan</i></b> 👋<br/><small><i>Any/All</i></small></p>
+            <p>Hobbiest Programmer and GameDev with a slightly concerning obsession with <b><i>✨UGLY SHADERS✨</i></b></p>
         </div>
-        <FaceShotShader style="grid-area: face;" client:load />
+        <div style="grid-area: 1 / 4 / 2 / 5; display:block; margin-left: auto;">
+            <FaceShotShader client:load />
+        </div>
     </div>
 
-    <div class="infowrapper">
-        <div style="grid-area: text;">
-            <h1>some of my obsessions</h1>
-            <ul>
-                <li>CATS - I love cats a lot! This is my cat! Her name is Sookie. She was born on the 26th of June, 2024!</li>
-            </ul>
+    <div class="infowrapper" style="grid-template-rows: repeat(1, 1fr);">
+        
+        <img id="sookiePic" style="grid-area: 1 / 1 / 2 / 2;" src={sookieOne.src} alt='sookie' />       
+        <div style="grid-area: 1 / 2 / 2 / 5;">
+            <h1>My nerdy interests</h1>
+            <p>➤ <b>CATS</b> - I love cats a lot! This is my cat! Her name is Sookie. She was born on the 26th of June, 2024!</p>
+            <p>➤ <b>PROGRAMMING</b> - As said above in my smaller intro, I am a big hobbiest programmer! I think I started Coding sometime in June 2019.</p>
+            <p>➤ <b>VIDEO GAMES</b> - For as long as I can remeber, I have been playing video games. It is one of my favourite pass-times!</p>
+            <p>➤ <b>MOVIES</b> - I love watching movies. Some of my favourite movies are <b><i>Star Wars - Revenge of the Sith (2005)</i></b>, <b><i>The Matrix (1999)</i></b>, and <b><i>Transformers (2007)</i></b>.</p>
+            <p>➤ <b>MUSIC</b> - I listen to a lot of metal of varying types. Also lisen to a bit of emo if you're into that!<br/><small>(Try <b><i>Trivium</i></b> or <b><i>Architects</i></b>, seriously; great music.)</small></p>
         </div>
-        <img id="sookiePic" style="grid-area: face;" src={sookieOne.src} alt='sookie' />       
     </div>
+    
+    <div class="infowrapper">
+        <div style="grid-area: 1 / 1 / 2 / 4">
+            <h1>Skill Tree</h1>
+            <p>I have a lot of different skills from varying places, so I'll seperate them out into sections.</p>
+            <h3>➤ Generic Programmer Skills</h3>
+            <p>· Language proficiency in C#, Java, Javascript, Typescript, Lua, C++, GLSL, HLSL.<br/>I'd argue I'm most comfortable when writing in C# or Java.<br/><small>(Tl;dr I am adaptable)</small></p>
+            <p>· A solid methodology to break apart problems into an Algorithmic Interpretation and seeing System Design from a holistic view-point. All paired with a decent understanding on error-handling, debugging, and testing methodology.<br/><small>(Tl;dr I have good problem-solving abilities)</small></p>
+            <p>· A solid understanding on Linux and Unix-like Operating Systems, such as how to configure them, and how to set up, how to perform maintenence, and much more.<br/><small>(Tl;dr I own a Raspberry Pi for homelabbing purposes, and also daily-drive Fedora Linux)</small></p>
+            <p>· A solid framework on Operating Systems, Data Structures, Networking, and other general Computer Science related tasks<br/><small>(Tl;dr I have studied CompSci)</small></p>
+
+        </div>
+
+        <div style="grid-area: 1 / 4 / 2 / 5; display:block; margin-left: auto;">
+            <img id="longPortrait" src={LongPortrait.src} alt='sookie' />       
+        </div>
+        <div style="grid-area: 2 / 1 / 3 / 5;">
+            <h3>➤ Game Development Skills</h3>
+            <p>· An amazing understanding of Godot Engine's .NET build. Capable of decent 3D application creation and/or game creation.</p>
+            <p>· Experience using the TModLoader API dedicated to Terraria Mod Development. This shows understanding of a given API within C# given enough time to learn the toolkit.<br><small>Bonus points given to an understanding on the XNA Framework.</small></p>
+            <p>· Experience using the Minecraft Forge API dedicated to Minecraft Mod Development. Similar to TModLoader, Shows an understanding and adaptability in learning an API given enough time in a Java environment.</p>
+            <p>· An intermediate understanding of Unity Game Engine. Capable of decent application development using the engine.</p>
+            <p>· A basic understanding of SFML Library in C++. Capable of basic application development using the library in C++.</p>
+            <p>· A decent understanding on shader programming in GDScript, HLSL and GLSL, alongside knowledge on compute shaders.<br><small>Capable of doing some pretty lighting.</small></p>
+        </div>
+    </div>
+
 </Layout>
 
 
