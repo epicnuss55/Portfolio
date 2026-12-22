@@ -49,12 +49,13 @@ const transitionAnim: TransitionDirectionalAnimations = {
 		<title>TopLayerComponent</title>
 	</head>
 	<body>
+		
+		<nav class="navBar"></nav>
 		<BackgroundShader client:load transition:persist />
 		<div class="titleWrapper" transition:persist ><TitleText/></div>
 		<!-- <ContentBackgroundShader client:load transition:persist /> -->
 		<ClientRouter />
 		<div class="contentsWrapper" transition:persist>
-			<nav class="navBar" transition:persist> <FaceshotShader client:load /></nav>
 			<div class="contents" transition:name="page-contents" transition:animate={transitionAnim}>
 				<slot />
 			</div>
