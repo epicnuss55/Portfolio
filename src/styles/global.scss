@@ -19,14 +19,31 @@ a {
     text-decoration: none;
 }
 
+a.active .navBarChild {
+    background-color: #ffffff;
+    animation: activeAnim 1s infinite forwards;
+}
+
+@keyframes activeAnim {
+    0% {
+        color: #00ffff;
+    }
+    50% {
+        color: #ff00ff;
+    }
+    100% {
+        color: #00ffff;
+    }
+}
+
 .navBar {
     margin: 0;
     background: #ffffffbb;
     border: 2px solid;
     position: sticky;
     display: grid;
-    grid-template-columns: auto auto auto;
-    gap: 20px;
+    grid-template-columns: auto auto auto auto auto auto;
+    gap: 5px;
     margin: 0 1% 0;
     padding: 0 5% 0;
     z-index: 1000;
