@@ -54,6 +54,22 @@ import LongPortrait from "../assets/img/LongPortrait.jpg"
             <p>· An intermediate understanding of Unity Game Engine. Capable of decent application development using the engine.</p>
             <p>· A basic understanding of SFML Library in C++. Capable of basic application development using the library in C++.</p>
             <p>· A decent understanding on shader programming in GDScript, HLSL and GLSL, alongside knowledge on compute shaders.<br><small>Capable of doing some pretty lighting.</small></p>
+            <br/>
+            <h2 class="antiskillTitle">➤ UN-SKILLED TREE</h2>
+            <div class="antiskill">
+                <h3>WHAT?</h3>
+                <p>So this section is dedicated to things I suck at! This can range from actual technical incompetence, or to issues specific to me as a person.</p>
+                <h3>WHY? <small style="font-size:75%">(ESPECIALLY ON A PERSONAL/PORTFOLIO WEBSITE?)</small></h3>
+                <p>Because despite what others may have you believing, I am a human too, and I have imperfections.</p>
+                <h4>TECHY UN-SKILLS:</h4>
+                <p>· Complete incompetence when it comes to artistic vision! When it comes to visualizing what I want, I tend to struggle a lot. I also am garbage at art in general. This also may apply to shader programming, I tend to need to do a lot of planning or require a bit of oversight when it comes to properly writing cool shader and/or VFX effects that you may want.</p>
+                <p>· Lack of understanding on Front-End design skills. While my ability to code in the Back-End is decent, I am generally not the ideal Front-End dev when it comes to generic website design. I struggle at UI design a lot, and often-times completely misunderstand design principles. I mean, look at this website LOL.</p>
+                <p>· Bit of a loner when it comes to working in teams. While I can generally work in teams, I often prefer to work alone on specific task. While I have worked in teams, I struggle with proper formality when it comes to working with other people.</p>
+                <p>· I can never decide whether I want to over-engineer, or under-engineer a solution. The way I learnt to code was by internalising the mantra, "Simple is better". Unfortunately, I am a bit of an over-thinker! So I tend to make a map in my head of how <i>"this"</i> system may connect to <i>"that"</i> system, and suddenly we have a web of inter-connected, hyper-modular, cluster systems for like a one-off feature.</p>
+            </div>
+        </div>
+    </div>
+
     <div class="infowrapper">
         <div style="grid-area: 1 / 1 / 3 / 5;">
         <h1>Musical Playlist</h1>
@@ -101,4 +117,31 @@ import LongPortrait from "../assets/img/LongPortrait.jpg"
             border-color: #ff00ff;
         }
     }
+
+    .antiskillTitle {
+        color: #000;
+        text-shadow:
+            #fff 0px 0px 5px,
+            #fff 0px 0px 5px,
+            #fff 0px 0px 5px,
+            #fff 0px 0px 5px;
+        transition: text-shadow 1s ease;
+    }
+    
+    .antiskill {
+        color: #ddd;
+    }
+
+    .antiskill p {
+        display: inline-flexbox;
+    }
+
+    .antiskillTitle:hover {
+        text-shadow:
+            #f0f -1px -1px 15px,
+            #0ff 1px 1px 15px,
+            #fff 0px 0px 15px;
+        transition: text-shadow 0.1s ease;
+    }
+
 </style>
