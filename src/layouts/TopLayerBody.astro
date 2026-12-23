@@ -10,7 +10,7 @@ const transitionAnim: TransitionDirectionalAnimations = {
 			name: "loadIn",
 			duration: "0.25s",
 			easing: "cubic-bezier(0.33, 1, 0.68, 1)",
-			delay: "0.25s"
+			delay: "0.25s",
 		},
 		old: {
 			name: "loadOut",
@@ -24,14 +24,14 @@ const transitionAnim: TransitionDirectionalAnimations = {
 			duration: "0.25s",
 			easing: "cubic-bezier(0.32, 0, 0.67, 0)",
 			delay: "0.25s",
-			direction: "reverse"
+			direction: "reverse",
 		},
 		old: {
 			name: "loadIn",
 			duration: "0.25s",
 			easing: "cubic-bezier(0.33, 1, 0.68, 1)",
 
-			direction: "reverse"
+			direction: "reverse",
 		},
 	},
 };
@@ -46,26 +46,51 @@ const transitionAnim: TransitionDirectionalAnimations = {
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,700,0,200" />
 		<meta name="generator" content={Astro.generator} />
 		<title>TopLayerComponent</title>
-		<ClientRouter/>
+		<ClientRouter />
 	</head>
 	<body>
 		<nav class="navBar" transition:persist="site-nav">
-			<a href="/"><div class="navBarChild"><span class="material-symbols-rounded">home</span></div></a>
-			<a href="/me"><div class="navBarChild"><span class="material-symbols-rounded">person</span></div></a>
-			<a href="/present"><div class="navBarChild"><span class="material-symbols-rounded">code_xml</span></div></a>
-			<a href="/past"><div class="navBarChild"><span class="material-symbols-rounded">work_history</span></div></a>
-			<a href="/cat"><div class="navBarChild"><span class="material-symbols-rounded">pets</span></div></a>
-			<a href="/contact"><div class="navBarChild"><span class="material-symbols-rounded">person_add</span></div></a>
+			<a href="/">
+				<div class="navBarChild">
+					<span class="material-symbols-rounded">home</span>
+				</div>
+			</a>
+			<a href="/me">
+				<div class="navBarChild">
+					<span class="material-symbols-rounded">person</span>
+				</div>
+			</a>
+			<a href="/present">
+				<div class="navBarChild">
+					<span class="material-symbols-rounded">code_xml</span>
+				</div>
+			</a>
+			<a href="/past">
+				<div class="navBarChild">
+					<span class="material-symbols-rounded">work_history</span>
+				</div>
+			</a>
+			<a href="/cat">
+				<div class="navBarChild">
+					<span class="material-symbols-rounded">pets</span>
+				</div>
+			</a>
+			<a href="/contact">
+				<div class="navBarChild">
+					<span class="material-symbols-rounded">person_add</span>
+				</div>
+			</a>
+
 			<script lang="ts">
 				document.addEventListener("astro:page-load", (e) => {
-					let loc = document.location.pathname
+					let loc = document.location.pathname;
 					document.getElementsByClassName("navBar").item(0).childNodes.forEach((e) => {
 						e.classList.toggle("active", loc === e.getAttribute("href"));
-					})
-				})
+					});
+				});
 			</script>
 		</nav>
-		<BackgroundShader client:load transition:persist="bg-shader"/>
+		<BackgroundShader client:load transition:persist="bg-shader" />
 
 		<div class="contentsWrapper" transition:animate={transitionAnim}>
 			<slot />
@@ -91,5 +116,4 @@ const transitionAnim: TransitionDirectionalAnimations = {
 			opacity: 0;
 		}
 	}
-
 </style>
