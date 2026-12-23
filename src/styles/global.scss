@@ -21,7 +21,8 @@ a {
 }
 
 a.active .navBarChild {
-    background-color: #ffffff;
+    background-color: #fff;
+    border: 1px solid white;
     animation: activeAnim 10s infinite forwards;
 }
 
@@ -38,24 +39,21 @@ a.active .navBarChild {
 }
 
 .navBar {
-    background: #ffffffbb;
+    background: #000000bb;
     border: 2px solid;
     display: grid;
     grid-template-columns: auto auto auto auto auto auto;
-    gap: 5px;
     margin: 0 1% 0;
     padding: 0 5% 0;
     border-bottom-left-radius: 10px;
     border-bottom-right-radius: 10px;
-    transform: translateY(-10vh);
-    animation: 
-        navBarLoadIn 1s 2s forwards,
-        navBarColorChanging 2s infinite;
+    animation: navBarColorChanging 2s infinite;
 }
 
 .navBarChild {
     padding: 10px;
     color: #ff00ff;
+    border: 1px solid #000;
     font-size: 20px;
     display: flex;
     align-items: center;
