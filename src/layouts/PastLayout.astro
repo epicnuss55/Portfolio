@@ -19,6 +19,15 @@ const videos = project.data.videos ?? [];
     <div class="infowrapper" style="grid-template-rows: repeat(1, 1fr);">
         <div style="grid-area: 1 / 1 / 2 / 4;">
             <a style="text-decoration: underline;" href={project.data.link}><h1>{project.data.title} <span class="material-symbols-rounded">link_2</span></h1></a>
+            <p><small style="color: #fff;">➤ {
+                project.data.role.map((role, k) => (
+                    <>
+                        {k > 0 && <span> • </span>}
+                        {(k) % 2 == 0 && <span style="animation: textColourChange 2s infinite;">{role}</span>}
+                        {(k) % 2 == 1 && <span style="animation: textColourChangeAlt 2s infinite;">{role}</span>}
+                    </> 
+                ))
+            }</small></p>
             <p>{project.data.description}</p>
         </div>
         <div style="grid-area: 1 / 4 / 2 / 5; display:block; margin-left: auto;">
