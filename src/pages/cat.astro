@@ -1,12 +1,25 @@
 ---
-import TitleText from '../components/TitleText.astro';
-import Welcome from '../components/Welcome.astro';
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const imageMod = import.meta.glob<{default: ImageMetadata }>(
+    '../assets/img/sookie/c/*.jpg',
+    { eager: true }
+);
+
+const images = Object.entries(imageMod);
 ---
 
-<Layout title="My cat!">
-    <a href="/">yuh</a>
+<Layout title="😺 My Cat!">
+    <div class="infowrapper" style="grid-template: none;">
+        <h1>🐈‍⬛ SOOKIE'S CORNER 🐈</h1>
+        <p>Have a bunch of photos of Sookie!</p>
+
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: max(1vh, 1vw); place-items: center;">
+            {images.map((image) => (
+            <Image src={image[1].default} style="width: max(15vh, 15vw); height:auto; place-self: center; display:block;" alt="cat"/>
+            ))}
+        </div>
+    </div>
+
 </Layout>
