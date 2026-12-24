@@ -1,0 +1,45 @@
+---
+import Layout from "./Layout.astro";
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import type { $brand } from "astro:schema";
+
+interface Props {
+    project: CollectionEntry<"projects">;
+    title: String;
+}
+
+const { project, title } = Astro.props;
+
+const images = project.data.images ?? [];
+---
+
+<Layout title={title}>
+    <div class="infowrapper" style="grid-template-rows: repeat(1, 1fr);">
+        <div style="grid-area: 1 / 1 / 2 / 4;">
+            <h1>{project.data.title}</h1>
+            <p>{project.data.description}</p>
+        </div>
+        <div style="grid-area: 1 / 4 / 2 / 5; display:block; margin-left: auto;">
+            <Image style="width: max(15vh,15vh); height:auto;image-rendering: crisp-edges;" src={project.data.image} alt={project.id}/>
+        </div>
+        <div style="grid-area: 2 / 1 / 3 / 5;">
+            {
+                images.length > 0 && (
+                    <>
+                        <h3 style="width: 100%;">➤ Images</h3>
+                        <div style="display: grid; grid-template-columns: auto auto; gap: max(1vh, 1vw);">
+                            {images.map((item) => (
+                                <figure>
+                                    <Image style="width:100%; height:auto; image-rendering: crisp-edges;" src={item.mediasrc} alt={item.alt} />
+                                    <figcaption style="contain:inline-size; overflow-wrap: break-word;">{item.mediatxt}</figcaption>
+                                </figure>
+                            ))}
+                        </div>
+                    </>
+                )
+            }
+    </div>
+    </div>
+</Layout>
+
