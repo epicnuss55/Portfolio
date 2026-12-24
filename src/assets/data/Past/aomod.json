@@ -9,22 +9,10 @@
         "Programmer", 
         "Contributor"
     ],
-    "images": [
-        {
-            "mediatxt": "asdfasdfsdfasdfasdfasduifahergiouaerhgoaeirughaerioguhaergoiauerhgaodifguhar8oguahdfgoiaudfhgaoighuaerioguharguiohqa",
-            "mediasrc": "../../../assets/img/Past/AOMod/main.png",
-            "alt": ""
-        },
-        {
-            "mediatxt": "asdfasdfsdfasdfasdfasduifahergiouaerhgoaeirughaerioguhaergoiauerhgaodifguhar8oguahdfgoiaudfhgaoighuaerioguharguiohqa",
-            "mediasrc": "../../../assets/img/Past/AOMod/main.png",
-            "alt": ""
-        }
-    ],
     "videos" : [
         {
-            "mediatxt": "",
-            "mediasrc": "",
+            "mediatxt": "Showcase of my work",
+            "mediasrc": "/Assets/AOMod/showcase.mp4",
             "alt": ""
         }
     ]
