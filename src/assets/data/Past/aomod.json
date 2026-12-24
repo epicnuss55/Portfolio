@@ -1,0 +1,31 @@
+{
+    "title": "Terraria Arcane Odyssey Mod",
+    "image": "../../../assets/img/Past/AOMod/main.png",
+    "duration": "Feb 2026 - Apr 2026",
+    "description": "Arcane Odyssey is a mod for TModLoader Terraria, based on the Arcane Odyssey ROBLOX game. I had been responsible for the shaders during my time working on this mod.",
+    "link": "https://github.com/ArcaneOdysseyModTeam/ArcaneOdyssey",
+    "role" : [
+        "Shader Dev", 
+        "Programmer", 
+        "Contributor"
+    ],
+    "images": [
+        {
+            "mediatxt": "asdfasdfsdfasdfasdfasduifahergiouaerhgoaeirughaerioguhaergoiauerhgaodifguhar8oguahdfgoiaudfhgaoighuaerioguharguiohqa",
+            "mediasrc": "../../../assets/img/Past/AOMod/main.png",
+            "alt": ""
+        },
+        {
+            "mediatxt": "asdfasdfsdfasdfasdfasduifahergiouaerhgoaeirughaerioguhaergoiauerhgaodifguhar8oguahdfgoiaudfhgaoighuaerioguharguiohqa",
+            "mediasrc": "../../../assets/img/Past/AOMod/main.png",
+            "alt": ""
+        }
+    ],
+    "videos" : [
+        {
+            "mediatxt": "",
+            "mediasrc": "",
+            "alt": ""
+        }
+    ]
+}
