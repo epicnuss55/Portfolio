@@ -19,6 +19,7 @@ const videos = project.data.videos ?? [];
     <div class="infowrapper" style="grid-template-rows: repeat(1, 1fr);">
         <div style="grid-area: 1 / 1 / 2 / 4;">
             <a style="text-decoration: underline;" href={project.data.link}><h1>{project.data.title} <span class="material-symbols-rounded">link_2</span></h1></a>
+            <p><small style="#aaa">{project.data.duration}</small></p>
             <p><small style="color: #fff;">➤ {
                 project.data.role.map((role, k) => (
                     <>
@@ -41,7 +42,7 @@ const videos = project.data.videos ?? [];
                         <div style="display: grid; grid-template-columns: auto auto; gap: max(1vh, 1vw);">
                             {images.map((item) => (
                                 <figure>
-                                    <Image style="width:100%; height:auto; image-rendering: crisp-edges;" src={item.mediasrc} alt={item.alt} />
+                                    <Image style="width:max(10vh, 10vw); height:auto; image-rendering: crisp-edges;" src={item.mediasrc} alt={item.alt} />
                                     <figcaption style="contain:inline-size; overflow-wrap: break-word;">{item.mediatxt}</figcaption>
                                 </figure>
                             ))}
