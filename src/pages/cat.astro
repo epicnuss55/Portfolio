@@ -17,7 +17,7 @@ const images = Object.entries(imageMod);
 
         <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: max(1vh, 1vw); place-items: center;">
             {images.map((image) => (
-            <Image src={image[1].default} style="width: max(15vh, 15vw); height:auto; place-self: center; display:block;" alt="cat"/>
+            <Image src={image[1].default} style="width: 100%; height:auto; place-self: center; display:block;" alt="cat"/>
             ))}
         </div>
     </div>
