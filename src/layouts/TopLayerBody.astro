@@ -56,8 +56,8 @@ const transitionAnim: TransitionDirectionalAnimations = {
 		<ClientRouter />
 	</head>
 	<body>
-		<NavBar client:load transition:persist="navBar" />
-		<BackgroundShader client:load transition:persist="bg-shader" />
+		<NavBar client:load transition:persist="nav-bar" transition:name="nav-bar" transition:animate="none" />
+		<BackgroundShader client:load transition:persist="bg-shader" transition:name="bg-shader" transition:animate="none" />
 
 		<div class="contentsWrapper" transition:name="page-content" transition:animate={transitionAnim}>
 			<slot />
@@ -86,5 +86,12 @@ const transitionAnim: TransitionDirectionalAnimations = {
 			opacity: 0;
 			transform: translateY(10vh);
 		}
+	}
+
+	::view-transition-old(nav-bar),
+	::view-transition-new(nav-bar),
+	::view-transition-old(bg-shader),
+	::view-transition-new(bg-shader) {
+ 	   animation: none;
 	}
 </style>
