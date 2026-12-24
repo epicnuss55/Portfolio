@@ -3,6 +3,7 @@ import "../styles/global.scss";
 import { ClientRouter } from "astro:transitions";
 import type { TransitionDirectionalAnimations } from "astro";
 import BackgroundShader from "../components/BackgroundShader.svelte";
+import NavBar from "../components/NavBar.svelte";
 
 const transitionAnim: TransitionDirectionalAnimations = {
 	forwards: {
@@ -49,50 +50,10 @@ const transitionAnim: TransitionDirectionalAnimations = {
 		<ClientRouter />
 	</head>
 	<body>
-		<nav class="navBar" transition:persist="site-nav">
-			<a href="/">
-				<div class="navBarChild">
-					<span class="material-symbols-rounded">home</span>
-				</div>
-			</a>
-			<a href="/me">
-				<div class="navBarChild">
-					<span class="material-symbols-rounded">person</span>
-				</div>
-			</a>
-			<a href="/present">
-				<div class="navBarChild">
-					<span class="material-symbols-rounded">code_xml</span>
-				</div>
-			</a>
-			<a href="/past">
-				<div class="navBarChild">
-					<span class="material-symbols-rounded">work_history</span>
-				</div>
-			</a>
-			<a href="/cat">
-				<div class="navBarChild">
-					<span class="material-symbols-rounded">pets</span>
-				</div>
-			</a>
-			<a href="/contact">
-				<div class="navBarChild">
-					<span class="material-symbols-rounded">person_add</span>
-				</div>
-			</a>
-
-			<script lang="ts">
-				document.addEventListener("astro:page-load", (e) => {
-					let loc = document.location.pathname;
-					document.getElementsByClassName("navBar").item(0).childNodes.forEach((e) => {
-						e.classList.toggle("active", loc === e.getAttribute("href"));
-					});
-				});
-			</script>
-		</nav>
+		<NavBar client:load transition:persist="navBar" />
 		<BackgroundShader client:load transition:persist="bg-shader" />
 
-		<div class="contentsWrapper" transition:animate={transitionAnim}>
+		<div class="contentsWrapper" transition:name="page-content" transition:animate={transitionAnim}>
 			<slot />
 		</div>
 	</body>
@@ -102,18 +63,22 @@ const transitionAnim: TransitionDirectionalAnimations = {
 	@keyframes loadIn {
 		from {
 			opacity: 0;
+			transform: translateY(-10vh);
 		}
 		to {
 			opacity: 1;
+			transform: translateY(0vh);
 		}
 	}
 
 	@keyframes loadOut {
 		from {
 			opacity: 1;
+			transform: translateY(0vh);
 		}
 		to {
 			opacity: 0;
+			transform: translateY(10vh);
 		}
 	}
 </style>
