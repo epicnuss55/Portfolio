@@ -1,0 +1,19 @@
+{
+    "title": "Islamic Society of Albury-Wodonga",
+    "image": "../../../assets/img/Past/ISAW/main.png",
+    "duration": "Feb 2022 - May 2022",
+    "description": "I had volunteered my tech skills to add some more halal food options that the leaders of the Mosque wanted.",
+    "link": "https://isawmasjid.com/",
+    "role" : [
+        "Web Development",
+        "Volunteer Work",
+        "WordPress Dev"
+    ],
+    "images" : [
+        {
+            "mediatxt": "List of added food items to the webpage",
+            "mediasrc": "../../../assets/img/Past/ISAW/foodList.png",
+            "alt": ""
+        }    
+    ]
+}
