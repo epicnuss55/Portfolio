@@ -1,6 +1,13 @@
 ---
 import TopLayerBody from './TopLayerBody.astro';
+
+interface Props {
+    title: String;
+}
+
+const { title } = Astro.props;
+
 ---
-<TopLayerBody>
+<TopLayerBody title={title} >
 	<slot />
 </TopLayerBody>

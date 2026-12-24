@@ -5,6 +5,12 @@ import type { TransitionDirectionalAnimations } from "astro";
 import BackgroundShader from "../components/BackgroundShader.svelte";
 import NavBar from "../components/NavBar.svelte";
 
+interface Props {
+    title: String;
+}
+
+const { title } = Astro.props;
+
 const transitionAnim: TransitionDirectionalAnimations = {
 	forwards: {
 		new: {
@@ -46,7 +52,7 @@ const transitionAnim: TransitionDirectionalAnimations = {
 		<link rel="icon" type="image/jpeg" href="favicon.jpg" />
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,700,0,200" />
 		<meta name="generator" content={Astro.generator} />
-		<title>TopLayerComponent</title>
+		<title>{title}</title>
 		<ClientRouter />
 	</head>
 	<body>
