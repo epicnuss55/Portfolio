@@ -12,6 +12,7 @@ interface Props {
 const { project, title } = Astro.props;
 
 const images = project.data.images ?? [];
+const videos = project.data.videos ?? [];
 ---
 
 <Layout title={title}>
@@ -39,7 +40,23 @@ const images = project.data.images ?? [];
                     </>
                 )
             }
-    </div>
+
+            {
+                videos.length > 0 && (
+                    <>
+                        <h3 style="width: 100%;">➤ Videos</h3>
+                        <div style="display: grid; grid-template-columns: auto auto; gap: max(1vh, 1vw);">
+                            {videos.map((item) => (
+                                <figure>
+                                    <video style="width:100%; height:auto;" src={item.mediasrc} aria-label={item.alt} controls preload="metadata" />
+                                    <figcaption style="contain:inline-size; overflow-wrap: break-word;">{item.mediatxt}</figcaption>
+                                </figure>
+                            ))}
+                        </div>
+                    </>
+                )
+            }
+        </div>
     </div>
 </Layout>
 
