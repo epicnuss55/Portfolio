@@ -18,7 +18,7 @@ const projects = defineCollection({
     }))),
     videos: z.optional(z.array(z.object({
       mediatxt: z.string(),
-      mediasrc: image(),
+      mediasrc: z.string(),
       alt: z.string()
     })))
   }),
