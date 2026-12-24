@@ -28,8 +28,8 @@
     }
 
     function updateWidthHeight() {
-        canvas.width = window.innerWidth * 0.75;
-        canvas.height = window.innerHeight * 0.75;
+        canvas.width = window.innerWidth * 0.5;
+        canvas.height = window.innerHeight * 0.5;
     }
 
     function isPhone(): boolean {
