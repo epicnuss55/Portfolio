@@ -2,7 +2,7 @@
     "title": "Reign of Yharim",
     "image": "../../../assets/img/Past/RoY/main.png",
     "duration": "Feb 2024 - Jun 2025",
-    "description": "Reign Of Yharim is a Terraria: CalamityMod inspired fangame which I had worked on a while ago. I had been responsible for some of the code, programming team management, and shader code.",
+    "description": "Reign Of Yharim is a Terraria: CalamityMod inspired fangame which I had worked on a while ago. I had been responsible for some of the code, temporarily leading the programming team, and shader code.",
     "link": "https://github.com/ReignofYharimTeam",
     "role" : [
         "Shader Dev", 
@@ -11,7 +11,7 @@
     ],
     "videos" : [
         {
-            "mediatxt": "Electro Orb shader. This was entirely me.",
+            "mediatxt": "Electric Orb attack. Asset credits goes to The Reign of Yharim Development Team [Worm8]",
             "mediasrc": "/Assets/RoY/electroorb.mp4",
             "alt": ""
         },
