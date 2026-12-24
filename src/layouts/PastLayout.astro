@@ -42,7 +42,7 @@ const videos = project.data.videos ?? [];
                         <div style="display: grid; grid-template-columns: auto auto; gap: max(1vh, 1vw);">
                             {images.map((item) => (
                                 <figure>
-                                    <Image style="width:max(10vh, 10vw); height:auto; image-rendering: crisp-edges;" src={item.mediasrc} alt={item.alt} />
+                                    <Image style="width: 100%; height:auto; image-rendering: crisp-edges;" src={item.mediasrc} alt={item.alt} />
                                     <figcaption style="contain:inline-size; overflow-wrap: break-word;">{item.mediatxt}</figcaption>
                                 </figure>
                             ))}
