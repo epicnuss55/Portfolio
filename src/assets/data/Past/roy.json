@@ -1,0 +1,34 @@
+{
+    "title": "Reign of Yharim",
+    "image": "../../../assets/img/Past/RoY/main.png",
+    "duration": "Feb 2024 - Jun 2025",
+    "description": "Reign Of Yharim is a Terraria: CalamityMod inspired fangame which I had worked on a while ago. I had been responsible for some of the code, programming team management, and shader code.",
+    "link": "https://github.com/ReignofYharimTeam",
+    "role" : [
+        "Shader Dev", 
+        "Main Gameplay Programmer", 
+        "Management"
+    ],
+    "videos" : [
+        {
+            "mediatxt": "Electro Orb shader. This was entirely me.",
+            "mediasrc": "/Assets/RoY/electroorb.mp4",
+            "alt": ""
+        },
+        {
+            "mediatxt": "Showcase of an unused damage shader. Asset credits goes to The Reign of Yharim Development Team [Worm8]",
+            "mediasrc": "/Assets/RoY/newDamageShader.mp4",
+            "alt": ""
+        },
+        {
+            "mediatxt": "Showcase of the Wulfrum Stalker enemy disapear shader I made. Asset credits goes to The Reign of Yharim Development Team [Worm8]",
+            "mediasrc": "/Assets/RoY/stalkershader.mp4",
+            "alt": ""
+        },
+        {
+            "mediatxt": "Video collage of shaders and VFX I made for RoY. For legal purposes; I must state that this is not a real leak. Asset credits goes to The Reign of Yharim Development Team [Worm8]",
+            "mediasrc": "/Assets/RoY/movie.mp4",
+            "alt": ""
+        }
+    ]
+}
