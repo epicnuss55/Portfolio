@@ -1,0 +1,16 @@
+---
+import { getEntry } from 'astro:content';
+import PastLayout from './PastLayout.astro';
+
+const loc = Astro.url.pathname.split("/").pop();
+if (!loc) {
+    return Astro.redirect("/");
+}
+const project = await getEntry('projects', loc);
+
+if (!project) {
+    return Astro.redirect("/");
+}
+---
+
+<PastLayout title={project.id} project={project} />
