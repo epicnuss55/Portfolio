@@ -22,7 +22,7 @@ a {
 
 a.active .navBarChild {
     background-color: #fff;
-    animation: textColourChange 2s infinite forwards;
+    animation: textColourChange 2s infinite;
 }
 
 @keyframes textColourChange {
