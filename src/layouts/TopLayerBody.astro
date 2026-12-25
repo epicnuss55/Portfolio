@@ -4,6 +4,7 @@ import { ClientRouter } from "astro:transitions";
 import type { TransitionDirectionalAnimations } from "astro";
 import BackgroundShader from "../components/BackgroundShader.svelte";
 import NavBar from "../components/NavBar.svelte";
+import { meta } from "astro:schema";
 
 interface Props {
     title: String;
@@ -49,6 +50,14 @@ const transitionAnim: TransitionDirectionalAnimations = {
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
+
+		<meta name="theme-color" content="#ff00ff"/>
+		<meta property="og:site_name" content="epicnuss55.dev" />
+		<meta property="og:title" content=`${title}` />
+		<meta property="og:description" content="The website of the ✨ `hobbiest programmer` and `game dev` ✨; ***Shayan Khan*** *(also known as epicnuss55 💥).*" />
+		<meta property="og:type" content="rich" />
+		<meta property="og:image" content="/embed.svg">
+
 1		<link rel="icon" type="image/jpeg" href="/favicon.jpg" />
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
   		<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -59,7 +68,8 @@ const transitionAnim: TransitionDirectionalAnimations = {
 		<ClientRouter />
 	</head>
 	<body>
-		<NavBar client:load id="navbar-mount" transition:persist="nav-bar" transition:name="nav-bar" transition:animate="none" />		<BackgroundShader client:load id="bg-shader-mount" transition:persist="bg-shader" transition:name="bg-shader" transition:animate="none" />
+		<NavBar client:load id="navbar-mount" transition:persist="nav-bar" transition:name="nav-bar" transition:animate="none" />
+		<BackgroundShader client:load id="bg-shader-mount" transition:persist="bg-shader" transition:name="bg-shader" transition:animate="none" />
 
 		<div class="contentsWrapper" transition:name="page-content" transition:animate={transitionAnim}>
 			<slot />
