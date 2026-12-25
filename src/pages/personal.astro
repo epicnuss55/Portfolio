@@ -1,6 +1,58 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+
+const projects = await getCollection('personalProjects');
 ---
 
-<Layout title="🔧 Personal Projects">
+<Layout title="🛠️ Personal Projects">
+    <div class="infowrapper" style="grid-template-rows: repeat(1, 1fr);">
+        <div style="grid-area: 1 / 1 / 3 / 5;">
+            <h1>⛏️ Personal Projects ⛏️</h1>
+            <p>Here are some of my more fun personal projects I've made!</p>
+        </div>
+    </div>
+
+    <div class="pastgrid">
+        {
+            projects.map((project, i) => (
+                <div class="pastgridChild">
+                    <div style="align-items:center; display:grid; grid-template-columns: auto 1fr; gap: min(1vh,1vw);">
+                        <Image style="display:block; width: max(10vh, 10vw); height: auto; image-rendering: pixelated;" src={project.data.image} alt={project.id} />
+                        <div style="align-self:auto;">
+                            <a style="color: white; text-decoration: underline;" href={`/personal/${project.id}`}><h3 class="pastLink">{project.data.title} <span class="material-symbols-rounded">link_2</span></h3></a>
+                            <p><small style="color: #aaa;">{project.data.duration}</small></p>
+                        </div>
+                    </div>
+                    <p><small style="color: #fff;">➤ {
+                        project.data.role.map((role, k) => (
+                            <>
+                            {k > 0 && <span> • </span>}
+                            {(i + k) % 2 == 0 && <span style="animation: textColourChange 2s infinite;">{role}</span>}
+                            {(i + k) % 2 == 1 && <span style="animation: textColourChangeAlt 2s infinite;">{role}</span>}
+                            </> 
+                        ))
+                    }</small></p>
+                    <p>{project.data.description}</p>
+                </div>
+            ))
+        }
+    </div>
 </Layout>
+
+<style>
+    .pastLink {
+    text-shadow:rgb(255, 255, 255) 0px 0px 1px;
+    transition: text-shadow 1s ease;
+
+    }
+
+    .pastLink:hover {
+        text-shadow:
+            #ffffff 0px 0px 5px,
+            #00ffff 1px 1px 0px,
+            #ff00ff -1px -1px 0px;
+        transition: text-shadow 0.1s ease;
+    }
+</style>

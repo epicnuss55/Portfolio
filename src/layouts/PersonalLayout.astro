@@ -1,0 +1,71 @@
+---
+import Layout from "./Layout.astro";
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+
+interface Props {
+    project: CollectionEntry<"personalProjects">
+    title: String;
+}
+
+const { project, title } = Astro.props;
+
+const images = project.data.images ?? [];
+const videos = project.data.videos ?? [];
+---
+
+<Layout title={title}>
+    <div class="infowrapper" style="grid-template-rows: repeat(1, 1fr);">
+        <div style="grid-area: 1 / 1 / 2 / 4;">
+            <a style="text-decoration: underline;" href={project.data.link}><h1>{project.data.title} <span class="material-symbols-rounded">link_2</span></h1></a>
+            <p><small style="#aaa">{project.data.duration}</small></p>
+            <p><small style="color: #fff;">➤ {
+                project.data.role.map((role, k) => (
+                    <>
+                        {k > 0 && <span> • </span>}
+                        {(k) % 2 == 0 && <span style="animation: textColourChange 2s infinite;">{role}</span>}
+                        {(k) % 2 == 1 && <span style="animation: textColourChangeAlt 2s infinite;">{role}</span>}
+                    </> 
+                ))
+            }</small></p>
+            <p>{project.data.description}</p>
+        </div>
+        <div style="grid-area: 1 / 4 / 2 / 5; display:block; margin-left: auto;">
+            <Image style="width: max(15vh,15vh); height:auto;image-rendering: crisp-edges;" src={project.data.image} alt={project.id}/>
+        </div>
+        <div style="grid-area: 2 / 1 / 3 / 5;">
+            {
+                images.length > 0 && (
+                    <>
+                        <h3 style="width: 100%;">➤ Images</h3>
+                        <div style="display: grid; grid-template-columns: auto auto; gap: max(1vh, 1vw);">
+                            {images.map((item) => (
+                                <figure>
+                                    <Image style="width: 100%; height:auto; image-rendering: crisp-edges;" src={item.mediasrc} alt={item.alt} />
+                                    <figcaption style="contain:inline-size; overflow-wrap: break-word;">{item.mediatxt}</figcaption>
+                                </figure>
+                            ))}
+                        </div>
+                    </>
+                )
+            }
+
+            {
+                videos.length > 0 && (
+                    <>
+                        <h3 style="width: 100%;">➤ Videos</h3>
+                        <div style="display: grid; grid-template-columns: auto auto; gap: max(1vh, 1vw);">
+                            {videos.map((item) => (
+                                <figure>
+                                    <video style="width:100%; height:auto;" src={item.mediasrc} aria-label={item.alt} controls preload="metadata" />
+                                    <figcaption style="contain:inline-size; overflow-wrap: break-word;">{item.mediatxt}</figcaption>
+                                </figure>
+                            ))}
+                        </div>
+                    </>
+                )
+            }
+        </div>
+    </div>
+</Layout>
+
