@@ -6,10 +6,7 @@
     function updateActiveStatus() {
         anchorElements.forEach(anchor => {
             if (anchor) {
-                console.log(document.location.pathname.split("/")[1])
-                console.log(anchor.pathname.split("/")[1])
-                console.log()
-                anchor.classList.toggle("active", document.location.pathname.split("/")[1] === anchor.pathname.split("/")[1])
+                anchor.classList.toggle("active", document.location.pathname.split(import.meta.env.BASE_URL + "/")[1] === anchor.pathname.split(import.meta.env.BASE_URL + "/")[1])
             }
         });
     }
