@@ -26,6 +26,10 @@
         animation: textColourChange 2s infinite;
     }
     .navBar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100vw;
         background: #000000bb;
         border-bottom: 2px solid;
         display: grid;
