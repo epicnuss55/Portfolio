@@ -1,6 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
-import PastLayout from './PersonalLayout.astro';
+import PersonalLayout from './PersonalLayout.astro';
 
 const loc = Astro.url.pathname.split("/").pop();
 if (!loc) {
@@ -13,4 +13,4 @@ if (!project) {
 }
 ---
 
-<PastLayout title={project.id} project={project} />
+<PersonalLayout title={project.id} project={project}><slot /></PersonalLayout>
