@@ -2,7 +2,7 @@
 import { getEntry } from 'astro:content';
 import PastLayout from './PastLayout.astro';
 
-const loc = Astro.url.pathname.split("/").pop();
+const loc = Astro.url.pathname.split("/").filter(Boolean).pop();
 if (!loc) {
     return Astro.redirect("/");
 }
@@ -13,4 +13,4 @@ if (!project) {
 }
 ---
 
-<PastLayout title={project.id} project={project} />
+<PastLayout title={project.id} project={project}><slot /></PastLayout>

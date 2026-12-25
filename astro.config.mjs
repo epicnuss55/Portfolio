@@ -5,6 +5,8 @@ import svelte from '@astrojs/svelte';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://epicnuss55.github.io/Portfolio/',
+  build: {
+    "inlineStylesheets": "always",
+  },
   integrations: [svelte()]
 });
