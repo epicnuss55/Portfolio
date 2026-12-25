@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const projects = defineCollection({
+const pastWork = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/assets/data/Past' }),
   schema: ({ image }) => z.object({
     title: z.string(),
