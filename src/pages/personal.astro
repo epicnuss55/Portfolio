@@ -21,7 +21,7 @@ const projects = await getCollection('personalProjects');
                     <div style="align-items:center; display:grid; grid-template-columns: auto 1fr; gap: min(1vh,1vw);">
                         <Image style="display:block; width: max(10vh, 10vw); height: auto; image-rendering: pixelated;" src={project.data.image} alt={project.id} />
                         <div style="align-self:auto;">
-                            <a style="color: white; text-decoration: underline;" href={`${import.meta.env.SITE}/personal/${project.id}`}><h3 class="pastLink">{project.data.title} <span class="material-symbols-rounded">link_2</span></h3></a>
+                            <a style="color: white; text-decoration: underline;" href={`/personal/${project.id}`}><h3 class="pastLink">{project.data.title} <span class="material-symbols-rounded">link_2</span></h3></a>
                             <p><small style="color: #aaa;">{project.data.duration}</small></p>
                         </div>
                     </div>
