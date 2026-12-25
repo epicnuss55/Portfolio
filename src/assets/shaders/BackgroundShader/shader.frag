@@ -5,9 +5,9 @@ uniform vec2 u_resolution;
 uniform vec2 u_mouse;
 uniform float u_scroll;
 
-#define MAX_STEP 50
-#define SURFACE_DIST 0.01
-#define MAX_DIST 50.0
+#define MAX_STEP 100
+#define SURFACE_DIST 0.0005
+#define MAX_DIST 250.0
 #define FBM_OCTAVE 2
 
 struct SDFInfo {
@@ -67,7 +67,7 @@ SDFInfo sdfCircle(vec3 pos, vec3 center, float radius) {
     vec3 newPos = pos - center;
 
 
-    float newRadius = radius - fbm(vec2(fbm(newPos.zy + u_time), fbm(newPos.xy - u_time))) * sin(u_time) * 4.;
+    float newRadius = radius - fbm(vec2(fbm(newPos.zy + u_time), fbm(newPos.xy - u_time)));
 
     return SDFInfo(length(newPos) - newRadius, 2. * fbm(vec2(fbm(newPos.zy - u_time) * 10., fbm(newPos.xy + u_time) * 10.)) * vec3(abs(sin(u_time)), abs(sin(u_time + radians(120.))), abs(sin(u_time + radians(240.)))));
 }
@@ -105,16 +105,6 @@ SDFInfo mapScene(vec3 pos) {
     return min(sdfPlane(pos, 0.), sdfCircle(pos, vec3(0., 10, -20), 5.));
 }
 
-vec3 calcNormal(vec3 pos) {
-    vec2 epsilon = vec2(SURFACE_DIST, 0.0);
-    return normalize(vec3(
-            mapScene(pos + epsilon.xyy).dist - mapScene(pos - epsilon.xyy).dist,
-            mapScene(pos + epsilon.yxy).dist - mapScene(pos - epsilon.yxy).dist,
-            mapScene(pos + epsilon.yyx).dist - mapScene(pos - epsilon.yyx).dist
-        ));
-}
-
-
 float rayMarch(vec3 rayOrigin, vec3 rayDirection) {
     float d0 = 0.0;
     
@@ -136,8 +126,8 @@ float rayMarch(vec3 rayOrigin, vec3 rayDirection) {
     return d0;
 }
 
-void main() {
-    vec2 center = ((gl_FragCoord.xy * 2.0 - u_resolution) / min(u_resolution.y, u_resolution.x));
+vec3 render(vec2 fragCoord) {
+    vec2 center = ((fragCoord.xy * 2.0 - u_resolution) / min(u_resolution.y, u_resolution.x));
     vec2 mouseCenter = center.xy + ((u_mouse - 0.5) * 2.0);
 
     vec3 rayOrigin = vec3(center + vec2(0., u_scroll), 0);
@@ -153,21 +143,19 @@ void main() {
     starUV = floor(starUV * 40.) / 40.;
     colour = mix(colour, vec3(1.), max(1.- length(starUV), -0.5));
 
+    vec3 fogColour = vec3(0.0);
+    float fogEndCalc = min((dist) * 0.0005, 1.) * (length(mouseCenter));
+    
     if (dist < MAX_DIST) {
         vec3 pos = rayOrigin + rayDirection * dist;
         SDFInfo info = mapScene(pos);
-
-        vec3 normal = calcNormal(pos);
-        vec3 lightDir = normalize(vec3(1, 1, 0));
-        vec3 lightCol = vec3(1.0);
-
-        float diff = max(dot(normal, lightDir), 0.6);
-        vec3 ambient = vec3(.25);
-        vec3 halfVec = normalize(lightDir - rayDirection);
-        float specular = pow(max(dot(normal, halfVec), 1.0), 32.0);
-        colour = info.colour * (ambient + lightCol * diff) + lightCol * specular * 0.001;
-
+        colour = info.colour;
     }
 
-    gl_FragColor = vec4(colour,  1.0);
+
+    return mix(colour * 1.5, fogColour, min(fogEndCalc, 1.));
+}
+
+void main() {
+    gl_FragColor = vec4(render(gl_FragCoord.xy),  1.0);
 }
