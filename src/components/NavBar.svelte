@@ -1,12 +1,25 @@
 <script lang="ts">
     import { onMount } from "svelte";
 
-    let anchorElements : HTMLAnchorElement[] = [];
+    let anchorElements : (HTMLAnchorElement | null)[] = [];
+
+    function updateActiveStatus() {
+        anchorElements.forEach(anchor => {
+            if (anchor) {
+                console.log(document.location.pathname.split("/")[1])
+                console.log(anchor.pathname.split("/")[1])
+                console.log()
+                anchor.classList.toggle("active", document.location.pathname.split("/")[1] === anchor.pathname.split("/")[1])
+            }
+        });
+    }
 
     onMount(() => {
-        document.addEventListener("astro:page-load", (e) => {
-            anchorElements.forEach(e => e.classList.toggle("active", document.location.pathname === e.href));
-        });
+        document.addEventListener("astro:page-load", updateActiveStatus)
+
+        return () => {
+            document.removeEventListener("astro:page-load", updateActiveStatus);
+        }
     })
 </script>
 
