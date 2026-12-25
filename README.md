@@ -1,3 +1,3 @@
 # Portfolio
 
-## My portfolio website made with Astro and Svelte!
+My portfolio website made with Astro and Svelte!
