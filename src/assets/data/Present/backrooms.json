@@ -1,0 +1,18 @@
+{
+    "title": "Procedural Backrooms",
+    "image": "../../../assets/img/Personal/backrooms/main.png",
+    "duration": "Aug 2021 - Dec 2026",
+    "description": "Back in 2021, I created a procedurally generating backrooms using randomized DFS with a recursive backtracker to generate and populate pathways in an infinitely generating maze in ROBLOX!",
+    "link": "https://www.roblox.com/games/7341127842/backrooms-level-0-test",
+    "role" : [
+        "Game Dev"
+    ],
+    "videos" : [
+        {
+            "mediatxt": "Video showcase of in-game.",
+            "mediasrc": "/Assets/Backrooms/showcase.mp4",
+            "alt": ""
+        }
+    ]
+
+}
