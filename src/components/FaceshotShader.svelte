@@ -154,3 +154,7 @@
 </script>
 
 <canvas bind:this={canvas} id="faceshot-shader"></canvas>
+
+<style>
+    @import "../styles/global.css";
+</style>

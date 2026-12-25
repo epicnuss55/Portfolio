@@ -1,7 +1,3 @@
-$primaryCol: #ffffff;
-$bgCol: #252429ee;
-$bgColHover: #1f1e22;
-
 @import url('https://fonts.googleapis.com/css2?family=Freeman&family=SUSE:wght@100..800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Knewave&display=swap');
 
@@ -99,7 +95,7 @@ a.active .navBarChild {
 }
 
 .contents:hover {
-    background: $bgColHover;
+    background: #252429ee;
     transition: background 0.5s ease;
 }
 
@@ -212,7 +208,7 @@ h1, h2, h3, h4, h5, h6 {
 
 h1 {
     margin: 0;
-    color: $primaryCol;
+    color: #ffffff;
     font-size: max(3vw, 3vh);
     width: fit-content;
     text-shadow:rgb(255, 255, 255) 0px 0px 1px;
