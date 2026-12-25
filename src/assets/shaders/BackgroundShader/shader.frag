@@ -128,7 +128,9 @@ float rayMarch(vec3 rayOrigin, vec3 rayDirection) {
 
 vec3 render(vec2 fragCoord) {
     vec2 center = ((fragCoord.xy * 2.0 - u_resolution) / min(u_resolution.y, u_resolution.x));
-    vec2 mouseCenter = center.xy + ((u_mouse - 0.5) * 2.0);
+    vec2 mouseCenter = center.xy + ((u_mouse - 0.5) * 2.0) * 0.25;
+
+    mouseCenter *= 3.;
 
     vec3 rayOrigin = vec3(center + vec2(0., u_scroll), 0);
     vec3 rayDirection = normalize(vec3(mouseCenter, -1.));
