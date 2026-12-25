@@ -2,7 +2,7 @@
 import { getEntry } from 'astro:content';
 import PersonalLayout from './PersonalLayout.astro';
 
-const loc = Astro.url.pathname.split("/").pop();
+const loc = Astro.url.pathname.split("/").filter(Boolean).pop();
 if (!loc) {
     return Astro.redirect("/");
 }
