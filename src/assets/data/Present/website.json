@@ -1,0 +1,10 @@
+{
+    "title": "epicnuss55.dev",
+    "image": "../../../assets/img/Faceshot.jpg",
+    "duration": "Dec 2026 - Present",
+    "description": "My personal website and portfolio! This website is a statically generated website rendered on with Astro, featuring some component functionailty brought to us by Svelte, and styled entirely within SCSS!",
+    "link": "https://github.com/epicnuss55/Portfolio",
+    "role" : [
+        "Web Dev"
+    ]
+}
