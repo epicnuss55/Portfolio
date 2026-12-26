@@ -4,7 +4,6 @@ import { ClientRouter } from "astro:transitions";
 import type { TransitionDirectionalAnimations } from "astro";
 import BackgroundShader from "../components/BackgroundShader.svelte";
 import NavBar from "../components/NavBar.svelte";
-import { meta } from "astro:schema";
 
 interface Props {
     title: String;
@@ -56,7 +55,8 @@ const transitionAnim: TransitionDirectionalAnimations = {
 		<meta property="og:title" content=`${title}` />
 		<meta property="og:description" content="The website of the ✨ `hobbiest programmer` and `game dev` ✨; ***Shayan Khan*** *(also known as epicnuss55 💥).*" />
 		<meta property="og:type" content="rich" />
-		<meta property="og:image" content="https://epicnuss55.dev/embed.png">
+		<meta property="og:image" content="https://epicnuss55.dev/embed.gif">
+		<meta property="og:image:type" content="image/gif" />
 
 1		<link rel="icon" type="image/jpeg" href="/favicon.jpg" />
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
