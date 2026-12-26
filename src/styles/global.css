@@ -1,5 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=Freeman&family=SUSE:wght@100..800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Knewave&display=swap');
+@font-face {
+    font-family: "Freeman";
+    font-weight: 400;
+    font-style: normal;
+    src: url("/fonts/Freeman/Freeman-Regular.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Knewave";
+    font-weight: 400;
+    font-style: normal;
+    src: url("/fonts/Knewave/Knewave-Regular.ttf") format("truetype");
+}
 
 html {
     font-size: 1vh;
@@ -80,8 +91,6 @@ a {
     border: 2px solid;
     animation: infowrapperBG 5s infinite;
     font-family: "Freeman", sans-serif;
-    font-weight: 400;
-    font-style: normal;
     color: #fff;
     font-size: max(1.1vw, 1.1vh);
     display: grid;
@@ -94,8 +103,6 @@ a {
     margin-top: 5vh;
     margin-bottom: 5vh;
     font-family: "Freeman", sans-serif;
-    font-weight: 400;
-    font-style: normal;
     color: #fff;
     font-size: max(1.1vw, 1.1vh);
     display: grid;
@@ -157,8 +164,6 @@ a {
 
 h1, h2, h3, h4, h5, h6 {
     font-family: "Knewave", system-ui;
-    font-weight: 400;
-    font-style: normal;
 }
 
 .titleWrapper {
